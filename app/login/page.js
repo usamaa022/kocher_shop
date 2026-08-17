@@ -87,10 +87,7 @@ export default function LoginPage() {
           <p style={styles.brandSubtitle}>Inventory Management System</p>
         </div>
 
-        <div style={styles.welcomeSection}>
-          <h2 style={styles.welcomeTitle}>Welcome Back</h2>
-          <p style={styles.welcomeSubtitle}>Sign in to manage your inventory</p>
-        </div>
+  
 
         {error && (
           <div style={styles.errorContainer}>
@@ -109,7 +106,7 @@ export default function LoginPage() {
               <input
                 type="email"
                 required
-                placeholder="admin@electric.com"
+                placeholder="Enter your email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 onFocus={() => setIsFocused(true)}
@@ -147,20 +144,7 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div style={styles.optionsRow}>
-            <label style={styles.rememberLabel}>
-              <input
-                type="checkbox"
-                checked={rememberMe}
-                onChange={(e) => setRememberMe(e.target.checked)}
-                style={styles.checkbox}
-              />
-              <span style={styles.rememberText}>Remember me</span>
-            </label>
-            <a href="#" style={styles.forgotLink} onClick={(e) => e.preventDefault()}>
-              Forgot password?
-            </a>
-          </div>
+
 
           <button
             type="submit"
@@ -185,14 +169,6 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div style={styles.footer}>
-          <p style={styles.footerText}>
-            Need an account?{" "}
-            <a href="#" style={styles.footerLink} onClick={(e) => e.preventDefault()}>
-              Contact Administrator
-            </a>
-          </p>
-        </div>
       </div>
 
       <style jsx>{`

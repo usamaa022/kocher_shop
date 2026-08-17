@@ -11,7 +11,8 @@ import {
   deleteDoc,
   doc
 } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { db, auth } from "@/lib/firebase";
+import { signOut } from "firebase/auth";
 import { 
   Filter, 
   Search, 
@@ -944,6 +945,15 @@ export default function StorePage() {
     }, 150);
   };
 
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      router.push("/login");
+    } catch (error) {
+      console.error("Error signing out: ", error);
+    }
+  };
+
   if (authLoading) {
     return (
       <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100vh", backgroundColor: "#f8fafc" }}>
@@ -1048,7 +1058,7 @@ export default function StorePage() {
               <span>Excel</span>
             </button>
             <button
-              onClick={() => auth.signOut()}
+              onClick={handleLogout}
               title="Logout"
               style={{
                 display: "flex",
@@ -1673,13 +1683,13 @@ export default function StorePage() {
                 </div>
               </div>
 
-              <div style={{ padding: "12px", backgroundColor: "#f0fdf4", borderRadius: "8px", border: "1px solid #d1fae5", marginBottom: "14px" }}>
-                <span style={{ fontSize: "12px", fontWeight: "800", color: "#065f46", display: "block", marginBottom: "6px", textTransform: "uppercase" }}>
-                  Bought Prices (Separate Currencies)
-                </span>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+              {/* ---------------- PRICING GRID LAYOUT ---------------- */}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "10px", marginBottom: "14px" }}>
+                
+                {/* ROW 1: Bought ($) and Sell ($) */}
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", padding: "12px", backgroundColor: "#f8fafc", borderRadius: "8px", border: "1px solid #e2e8f0" }}>
                   <div>
-                    <label style={{ display: "block", fontSize: "12px", color: "#047857", marginBottom: "3px", fontWeight: "700" }}>
+                    <label style={{ display: "block", fontSize: "12px", color: "#334155", marginBottom: "4px", fontWeight: "700" }}>
                       Bought ($)
                     </label>
                     <input
@@ -1692,9 +1702,9 @@ export default function StorePage() {
                         width: "100%",
                         boxSizing: "border-box",
                         padding: "9px 12px",
-                        border: "1px solid #a7f3d0",
+                        border: "1px solid #cbd5e1",
                         borderRadius: "7px",
-                        color: "#065f46",
+                        color: "#0f172a",
                         fontWeight: "700",
                         fontSize: "14px",
                         background: "#ffffff"
@@ -1702,38 +1712,7 @@ export default function StorePage() {
                     />
                   </div>
                   <div>
-                    <label style={{ display: "block", fontSize: "12px", color: "#047857", marginBottom: "3px", fontWeight: "700" }}>
-                      Bought (IQD)
-                    </label>
-                    <input
-                      type="number"
-                      step="250"
-                      placeholder="0 IQD"
-                      value={itemForm.boughtPriceIQD}
-                      onChange={(e) => setItemForm({ ...itemForm, boughtPriceIQD: e.target.value })}
-                      style={{
-                        width: "100%",
-                        boxSizing: "border-box",
-                        padding: "9px 12px",
-                        border: "1px solid #a7f3d0",
-                        borderRadius: "7px",
-                        color: "#065f46",
-                        fontWeight: "700",
-                        fontSize: "14px",
-                        background: "#ffffff"
-                      }}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div style={{ padding: "12px", backgroundColor: "#eef2ff", borderRadius: "8px", border: "1px solid #e0e7ff", marginBottom: "14px" }}>
-                <span style={{ fontSize: "12px", fontWeight: "800", color: "#3730a3", display: "block", marginBottom: "6px", textTransform: "uppercase" }}>
-                  Sell / Out Prices (Separate Currencies)
-                </span>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
-                  <div>
-                    <label style={{ display: "block", fontSize: "12px", color: "#4338ca", marginBottom: "3px", fontWeight: "700" }}>
+                    <label style={{ display: "block", fontSize: "12px", color: "#334155", marginBottom: "4px", fontWeight: "700" }}>
                       Sell ($)
                     </label>
                     <input
@@ -1746,9 +1725,36 @@ export default function StorePage() {
                         width: "100%",
                         boxSizing: "border-box",
                         padding: "9px 12px",
-                        border: "1px solid #c7d2fe",
+                        border: "1px solid #cbd5e1",
                         borderRadius: "7px",
-                        color: "#3730a3",
+                        color: "#0f172a",
+                        fontWeight: "700",
+                        fontSize: "14px",
+                        background: "#ffffff"
+                      }}
+                    />
+                  </div>
+                </div>
+
+                {/* ROW 2: Bought (IQD) and Sell (IQD) */}
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", padding: "12px", backgroundColor: "#f8fafc", borderRadius: "8px", border: "1px solid #e2e8f0" }}>
+                  <div>
+                    <label style={{ display: "block", fontSize: "12px", color: "#334155", marginBottom: "4px", fontWeight: "700" }}>
+                      Bought (IQD)
+                    </label>
+                    <input
+                      type="number"
+                      step="250"
+                      placeholder="0 IQD"
+                      value={itemForm.boughtPriceIQD}
+                      onChange={(e) => setItemForm({ ...itemForm, boughtPriceIQD: e.target.value })}
+                      style={{
+                        width: "100%",
+                        boxSizing: "border-box",
+                        padding: "9px 12px",
+                        border: "1px solid #cbd5e1",
+                        borderRadius: "7px",
+                        color: "#0f172a",
                         fontWeight: "700",
                         fontSize: "14px",
                         background: "#ffffff"
@@ -1756,7 +1762,7 @@ export default function StorePage() {
                     />
                   </div>
                   <div>
-                    <label style={{ display: "block", fontSize: "12px", color: "#4338ca", marginBottom: "3px", fontWeight: "700" }}>
+                    <label style={{ display: "block", fontSize: "12px", color: "#334155", marginBottom: "4px", fontWeight: "700" }}>
                       Sell (IQD)
                     </label>
                     <input
@@ -1769,9 +1775,9 @@ export default function StorePage() {
                         width: "100%",
                         boxSizing: "border-box",
                         padding: "9px 12px",
-                        border: "1px solid #c7d2fe",
+                        border: "1px solid #cbd5e1",
                         borderRadius: "7px",
-                        color: "#3730a3",
+                        color: "#0f172a",
                         fontWeight: "700",
                         fontSize: "14px",
                         background: "#ffffff"
@@ -1779,7 +1785,9 @@ export default function StorePage() {
                     />
                   </div>
                 </div>
+
               </div>
+              {/* ----------------------------------------------------------- */}
 
               <div style={{ marginBottom: "16px" }}>
                 <label style={{ display: "block", fontSize: "13px", fontWeight: "700", marginBottom: "6px", color: "#334155" }}>
